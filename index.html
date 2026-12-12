@@ -127,7 +127,7 @@
       ></div>
 
       <div class="relative z-10 mx-auto w-full max-w-6xl px-4 text-center sm:px-6">
-        <div class="mx-auto w-full md:max-w-[50%] lg:max-w-[48%]">
+        <div class="mx-auto w-full max-w-3xl">
           <p
             class="fade-up-load mb-4 text-xs font-medium uppercase tracking-[0.2em] text-accent-soft"
             style="--load-delay: 100ms"
@@ -139,7 +139,7 @@
             x-text="tx('heroTitle')"
           ></h1>
           <p
-            class="fade-up-load mt-6 max-w-lg text-base leading-relaxed text-steel-300 sm:text-lg md:mx-auto"
+            class="fade-up-load mt-6 text-base leading-relaxed text-steel-300 sm:text-lg md:mx-auto"
             style="--load-delay: 350ms"
             x-text="tx('heroSub')"
           ></p>
@@ -189,7 +189,7 @@
     </section>
 
     <!-- ========== ABOUT THE PROJECT — asymmetric sticky ========== -->
-    <section id="about" class="relative isolate flex min-h-[100dvh] scroll-mt-24 flex-col justify-center overflow-hidden bg-graphite-900 px-4 py-16 sm:px-6 md:py-24">
+    <section id="about" class="relative isolate flex min-h-[100dvh] scroll-mt-24 flex-col justify-center bg-graphite-900 px-4 py-16 sm:px-6 md:py-24">
       <div class="about-structure pointer-events-none absolute inset-0 -z-10 select-none" aria-hidden="true">
         <div class="about-structure__glow about-structure__glow--a"></div>
         <div class="about-structure__glow about-structure__glow--b"></div>
@@ -205,12 +205,14 @@
       </div>
 
       <div class="relative z-10 mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-        <div class="reveal-element lg:sticky lg:top-32 lg:col-span-4">
-          <h2
-            class="text-2xl font-semibold tracking-tight text-steel-100 sm:text-3xl lg:text-[2rem] lg:leading-snug"
-            x-text="tx('aboutTitle')"
-          ></h2>
-          <p class="mt-4 max-w-md text-base leading-relaxed text-slate-400 sm:text-lg" x-text="tx('aboutLead')"></p>
+        <div class="lg:sticky lg:top-32 lg:col-span-4 lg:self-start">
+          <div class="reveal-element">
+            <h2
+              class="text-2xl font-semibold tracking-tight text-steel-100 sm:text-3xl lg:text-[2rem] lg:leading-snug"
+              x-text="tx('aboutTitle')"
+            ></h2>
+            <p class="mt-4 max-w-md text-base leading-relaxed text-slate-400 sm:text-lg" x-text="tx('aboutLead')"></p>
+          </div>
         </div>
 
         <ul class="flex flex-col gap-12 sm:gap-16 lg:col-span-8">
@@ -260,7 +262,7 @@
         <ul class="flex flex-col gap-8 md:gap-12">
           <template x-for="(item, i) in tx('benefitsList')" :key="i">
             <li
-              class="reveal-element text-2xl font-light tracking-wide text-white md:text-4xl"
+              class="reveal-element text-2xl font-light tracking-wide text-white"
               :class="[
                 i === 0 ? 'ml-0' : '',
                 i === 1 ? 'ml-4 md:ml-24' : '',
@@ -287,7 +289,7 @@
         <!-- Portrait -->
         <div class="reveal-element overflow-hidden rounded-2xl border border-slate-800 shadow-2xl shadow-black/50">
           <img
-            src="assets/img/me.jpg"
+            :src="tx('hostPhoto')"
             alt="Oleksii Kulish"
             class="aspect-[3/4] w-full object-cover"
             width="600"
@@ -302,19 +304,37 @@
             x-text="tx('hostLabel')"
           ></p>
           <h2
-            class="reveal-element mb-2 text-4xl font-light text-white md:text-5xl"
+            class="reveal-element mb-4 text-4xl font-light text-white md:text-5xl"
             style="--reveal-delay: 100ms"
-          >Олексій Куліш</h2>
+            x-text="tx('hostName')"
+          ></h2>
           <p
-            class="reveal-element mb-8 text-xl text-slate-400"
+            class="reveal-element mb-4 text-xl text-slate-400"
             style="--reveal-delay: 200ms"
             x-text="tx('hostRole')"
           ></p>
-          <p
-            class="reveal-element text-lg leading-relaxed text-slate-300"
-            style="--reveal-delay: 300ms"
-            x-text="tx('hostText')"
-          ></p>
+          <div class="space-y-2 text-lg leading-relaxed text-slate-300">
+            <p
+            class="reveal-element"
+              style="--reveal-delay: 300ms"
+              x-text="tx('hostText')"
+            ></p>
+            <p
+              class="reveal-element"
+              style="--reveal-delay: 300ms"
+              x-text="tx('hostText1')"
+            ></p>
+            <p
+              class="reveal-element"
+              style="--reveal-delay: 300ms"
+              x-text="tx('hostText2')"
+            ></p>
+            <p
+              class="reveal-element"
+              style="--reveal-delay: 300ms"
+              x-text="tx('hostText3')"
+            ></p>
+        </div>
         </div>
       </div>
     </section>
@@ -339,8 +359,8 @@
                 x-text="card.label"
               ></span>
               <p
-                class="font-light leading-snug text-slate-200"
-                :class="card.wide ? 'text-2xl text-white md:text-3xl' : 'text-xl md:text-2xl'"
+                class="font-light leading-snug text-slate-200 text-xl md:text-2xl"
+                :class="card.wide ? '' : ''"
                 x-text="card.value"
               ></p>
             </div>
@@ -350,7 +370,7 @@
     </section>
 
     <!-- ========== FAQ — asymmetric right-sticky title ========== -->
-    <section id="faq" class="relative isolate flex min-h-[100dvh] scroll-mt-24 flex-col justify-center overflow-hidden bg-graphite-900 px-4 py-16 sm:px-6 md:py-24">
+    <section id="faq" class="relative isolate flex min-h-[100dvh] scroll-mt-24 flex-col justify-center bg-graphite-900 px-4 py-16 sm:px-6 md:py-24">
       <canvas
         id="faq-canvas"
         class="pointer-events-none absolute inset-0 z-0 h-full w-full"
@@ -387,9 +407,9 @@
         </div>
 
         <!-- Sticky title (right on desktop, top on mobile) -->
-        <div class="reveal-element order-1 h-fit md:sticky md:top-32 md:order-2 md:col-span-4">
+        <div class="order-1 h-fit md:sticky md:top-32 md:order-2 md:col-span-4 md:self-start">
           <h2
-            class="text-4xl font-light text-white md:text-5xl"
+            class="reveal-element text-4xl font-light text-white md:text-5xl"
             x-text="tx('faqTitle')"
           ></h2>
         </div>
@@ -412,13 +432,14 @@
 
         <nav class="border-t border-slate-800" aria-label="Contact">
           <a
-            :href="'mailto:' + contact.email"
+            :href="contact.calendly"
             class="reveal-element group flex w-full items-center justify-between border-b border-slate-800 py-8 md:py-10"
             style="--reveal-delay: 100ms"
+            target="_blank"
           >
             <span
               class="text-4xl font-light text-slate-500 transition-colors duration-500 group-hover:text-white md:text-6xl"
-              x-text="tx('btnEmail')"
+              x-text="tx('btnCalendly')"
             ></span>
             <span class="text-3xl text-slate-500 transition-colors duration-500 group-hover:text-white md:text-5xl" aria-hidden="true">↗</span>
           </a>
@@ -431,10 +452,10 @@
             style="--reveal-delay: 200ms"
           >
             <span
-              class="text-4xl font-light text-slate-500 transition-colors duration-500 group-hover:text-white md:text-6xl"
+              class="text-2xl font-light text-slate-500 transition-colors duration-500 group-hover:text-white md:text-4xl"
               x-text="tx('btnTelegram')"
             ></span>
-            <span class="text-3xl text-slate-500 transition-colors duration-500 group-hover:text-white md:text-5xl" aria-hidden="true">↗</span>
+            <span class="text-xl text-slate-500 transition-colors duration-500 group-hover:text-white md:text-3xl" aria-hidden="true">↗</span>
           </a>
 
           <a
@@ -445,10 +466,10 @@
             style="--reveal-delay: 300ms"
           >
             <span
-              class="text-4xl font-light text-slate-500 transition-colors duration-500 group-hover:text-white md:text-6xl"
+              class="text-2xl font-light text-slate-500 transition-colors duration-500 group-hover:text-white md:text-4xl"
               x-text="tx('btnWhatsapp')"
             ></span>
-            <span class="text-3xl text-slate-500 transition-colors duration-500 group-hover:text-white md:text-5xl" aria-hidden="true">↗</span>
+            <span class="text-xl text-slate-500 transition-colors duration-500 group-hover:text-white md:text-3xl" aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>
