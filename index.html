@@ -154,6 +154,8 @@
               href="#contact"
               class="inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-900"
               x-text="tx('heroCta')"
+              data-cta="contactButton" 
+              data-cta-location="hero"
             ></a>
           </div>
           <p
@@ -441,6 +443,8 @@
             :href="contact.calendly"
             class="reveal-element group flex w-full items-center justify-between border-b border-slate-800 py-8 md:py-10"
             style="--reveal-delay: 100ms"
+            data-cta="calendly" 
+            data-cta-location="contact_block"
             target="_blank"
           >
             <span
@@ -454,6 +458,8 @@
             :href="contact.telegram"
             target="_blank"
             rel="noopener noreferrer"
+            data-cta="telegram" 
+            data-cta-location="contact_block"
             class="reveal-element group flex w-full items-center justify-between border-b border-slate-800 py-8 md:py-10"
             style="--reveal-delay: 200ms"
           >
@@ -468,6 +474,8 @@
             :href="contact.whatsapp"
             target="_blank"
             rel="noopener noreferrer"
+            data-cta="whatsapp" 
+            data-cta-location="contact_block"
             class="reveal-element group flex w-full items-center justify-between border-b border-slate-800 py-8 md:py-10"
             style="--reveal-delay: 300ms"
           >
@@ -489,6 +497,25 @@
       <p x-text="tx('footerNote')"></p>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener('click', function (event) {
+      const ctaElement = event.target.closest('[data-cta]');
+      if (!ctaElement) return;
+  
+      const ctaName = ctaElement.getAttribute('data-cta');
+      const ctaLocation = ctaElement.getAttribute('data-cta-location') || 'page';
+  
+      if (typeof gtag === 'function') {
+        gtag('event', 'cta_click', {
+          cta_name: ctaName,
+          cta_location: ctaLocation,
+          link_url: ctaElement.getAttribute('href') || ''
+        });
+      }
+    });
+  </script>
+  
 
   <script src="assets/js/hero-canvas.js"></script>
   <script src="assets/js/faq-canvas.js"></script>
