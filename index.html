@@ -27,12 +27,25 @@
   <meta property="og:description" content="Закрита онлайн-група підтримки для чоловіків-іммігрантів." />
   <meta property="og:image" content="https://oleksiikulish.com/assets/img/og-image-prod.jpg" />
 
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCPXVMFD"></script>
+  <!-- Consent Mode v2: must run before GTM loads -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    try {
+      if (localStorage.getItem('cookie_consent_status') === 'granted') {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      }
+    } catch (e) {}
     gtag('js', new Date());
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCPXVMFD"></script>
 </head>
 
 <body
@@ -495,8 +508,46 @@
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center text-xs text-steel-400 sm:flex-row sm:text-left">
       <p>© <span x-text="new Date().getFullYear()"></span> Oleksii Kulish</p>
       <p x-text="tx('footerNote')"></p>
+      <button
+        type="button"
+        class="rounded text-steel-400 underline decoration-white/20 underline-offset-4 transition hover:text-steel-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft"
+        @click="openConsent()"
+        x-text="tx('cookieSettings')"
+      ></button>
     </div>
   </footer>
+
+  <!-- ========== COOKIE CONSENT ========== -->
+  <div
+    x-show="consentOpen"
+    x-transition:enter="transition duration-300 ease-out"
+    x-transition:enter-start="translate-y-4 opacity-0"
+    x-transition:enter-end="translate-y-0 opacity-100"
+    x-transition:leave="transition duration-200 ease-in"
+    x-transition:leave-start="translate-y-0 opacity-100"
+    x-transition:leave-end="translate-y-4 opacity-0"
+    role="dialog"
+    aria-live="polite"
+    aria-labelledby="cookie-consent-text"
+    class="fixed inset-x-3 bottom-3 z-[60] rounded-xl border border-white/10 bg-graphite-950/95 p-5 shadow-glass backdrop-blur-md sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-sm"
+  >
+    <p id="cookie-consent-text" class="text-sm leading-relaxed text-steel-200" x-text="tx('cookieText')"></p>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <button
+        type="button"
+        class="rounded-md border border-white/15 px-4 py-2.5 text-sm font-medium text-steel-100 transition hover:border-white/30 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft"
+        @click="setConsent('denied')"
+        x-text="tx('cookieDecline')"
+      ></button>
+      <button
+        type="button"
+        x-ref="consentAccept"
+        class="rounded-md border border-white/15 px-4 py-2.5 text-sm font-medium text-steel-100 transition hover:border-white/30 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft"
+        @click="setConsent('granted')"
+        x-text="tx('cookieAccept')"
+      ></button>
+    </div>
+  </div>
 
   <script>
     document.addEventListener('click', function (event) {
